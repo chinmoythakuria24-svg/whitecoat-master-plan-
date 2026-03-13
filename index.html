@@ -1,0 +1,1295 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Whitecoat Achievers | Elite Growth Engine v4.0</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Noto+Sans+Bengali:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: { 
+                        sans: ['Outfit', 'sans-serif'],
+                        assamese: ['Noto Sans Bengali', 'sans-serif']
+                    },
+                    colors: {
+                        deep: '#030712',
+                        surface: '#0f172a',
+                        surfaceLight: '#1e293b',
+                        brand: {
+                            400: '#38bdf8', // Neon Blue
+                            500: '#0ea5e9', // Primary Blue
+                            600: '#0284c7', // Dark Blue
+                        },
+                        accent: {
+                            400: '#34d399', // Emerald
+                            500: '#10b981', 
+                        },
+                        alert: '#f43f5e',
+                        warning: '#fbbf24',
+                        purple: '#a855f7'
+                    },
+                    animation: {
+                        'float': 'float 6s ease-in-out infinite',
+                        'spin-slow': 'spin 15s linear infinite',
+                        'fade-in-up': 'fadeInUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards',
+                        'pulse-glow': 'pulseGlow 3s infinite',
+                        'shimmer': 'shimmer 2s linear infinite',
+                    },
+                    keyframes: {
+                        float: { '0%, 100%': { transform: 'translateY(0)' }, '50%': { transform: 'translateY(-15px)' } },
+                        fadeInUp: { '0%': { opacity: 0, transform: 'translateY(30px)' }, '100%': { opacity: 1, transform: 'translateY(0)' } },
+                        pulseGlow: { '0%, 100%': { boxShadow: '0 0 15px rgba(14, 165, 233, 0.2)' }, '50%': { boxShadow: '0 0 35px rgba(14, 165, 233, 0.6)' } },
+                        shimmer: { 'from': { backgroundPosition: '200% center' }, 'to': { backgroundPosition: '-200% center' } }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        :root {
+            --glass-bg: rgba(15, 23, 42, 0.5);
+            --glass-border: rgba(255, 255, 255, 0.08);
+            --glass-highlight: rgba(255, 255, 255, 0.15);
+        }
+        body {
+            background-color: #030712;
+            color: #e2e8f0;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 8px; height: 8px; }
+        ::-webkit-scrollbar-track { background: #030712; }
+        ::-webkit-scrollbar-thumb { background: #1e293b; border-radius: 10px; border: 2px solid #030712; }
+        ::-webkit-scrollbar-thumb:hover { background: #38bdf8; }
+
+        /* Premium Glassmorphism */
+        .glass-panel {
+            background: var(--glass-bg);
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+            border: 1px solid var(--glass-border);
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.4);
+        }
+        .glass-card {
+            background: linear-gradient(135deg, rgba(30, 41, 59, 0.6) 0%, rgba(15, 23, 42, 0.9) 100%);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            border-top: 1px solid var(--glass-highlight);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+            overflow: hidden;
+        }
+        .glass-card::after {
+            content: ''; position: absolute; top: 0; left: -100%; width: 50%; height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.05), transparent);
+            transition: all 0.5s; z-index: 1; pointer-events: none;
+        }
+        .glass-card:hover {
+            transform: translateY(-5px) scale(1.01);
+            border-color: rgba(14, 165, 233, 0.5);
+            box-shadow: 0 20px 40px -10px rgba(14, 165, 233, 0.2);
+            background: linear-gradient(135deg, rgba(30, 41, 59, 0.8) 0%, rgba(15, 23, 42, 1) 100%);
+        }
+        .glass-card:hover::after { left: 100%; }
+
+        /* Gradients */
+        .text-gradient {
+            background: linear-gradient(135deg, #38bdf8 0%, #a855f7 100%);
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+        }
+        .text-gradient-shimmer {
+            background: linear-gradient(90deg, #38bdf8 0%, #f43f5e 50%, #38bdf8 100%);
+            background-size: 200% auto;
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+            animation: shimmer 3s linear infinite;
+        }
+
+        /* Particles Canvas */
+        #particles-js { position: fixed; width: 100%; height: 100%; top: 0; left: 0; z-index: -1; opacity: 0.4; }
+
+        /* Fancy Buttons */
+        .btn-cyber {
+            position: relative; background: transparent; overflow: hidden; z-index: 1;
+        }
+        .btn-cyber::before {
+            content: ''; position: absolute; top: 0; left: 0; right: 0; bottom: 0;
+            background: linear-gradient(45deg, #0ea5e9, #a855f7); z-index: -1; transition: opacity 0.3s; opacity: 0.8;
+        }
+        .btn-cyber::after {
+            content: ''; position: absolute; top: 2px; left: 2px; right: 2px; bottom: 2px;
+            background: #0f172a; z-index: -1; border-radius: inherit; transition: background 0.3s;
+        }
+        .btn-cyber:hover::before { opacity: 1; filter: blur(4px); }
+        .btn-cyber:hover::after { background: rgba(15, 23, 42, 0.8); }
+
+        /* Staggering */
+        .stagger-1 { animation-delay: 0.1s; } .stagger-2 { animation-delay: 0.2s; } 
+        .stagger-3 { animation-delay: 0.3s; } .stagger-4 { animation-delay: 0.4s; }
+
+        /* Chatbot Typings */
+        .typing-dot { animation: typing 1.4s infinite ease-in-out both; fill: #38bdf8; }
+        .typing-dot:nth-child(1) { animation-delay: -0.32s; } .typing-dot:nth-child(2) { animation-delay: -0.16s; }
+        @keyframes typing { 0%, 80%, 100% { transform: scale(0); opacity: 0.3; } 40% { transform: scale(1); opacity: 1; } }
+
+        /* Funnel Badges */
+        .badge-aw { background: rgba(56, 189, 248, 0.15); color: #38bdf8; border: 1px solid rgba(56, 189, 248, 0.3); }
+        .badge-cl { background: rgba(251, 191, 36, 0.15); color: #fbbf24; border: 1px solid rgba(251, 191, 36, 0.3); }
+        .badge-cv { background: rgba(16, 185, 129, 0.15); color: #10b981; border: 1px solid rgba(16, 185, 129, 0.3); }
+
+        .nav-active {
+            background: linear-gradient(90deg, rgba(14, 165, 233, 0.2) 0%, transparent 100%);
+            border-left: 4px solid #38bdf8; color: #ffffff;
+        }
+        
+        /* Table / Grid Rows */
+        .data-row { transition: all 0.3s; border: 1px solid transparent; }
+        .data-row:hover { background: rgba(30, 41, 59, 0.7); border-color: rgba(56, 189, 248, 0.3); transform: scale(1.005); }
+    </style>
+</head>
+<body class="flex h-screen w-full relative">
+
+    <!-- Interactive Particle Background -->
+    <canvas id="particles-js"></canvas>
+
+    <!-- Global Ambient Glows -->
+    <div class="fixed inset-0 z-[-1] pointer-events-none overflow-hidden">
+        <div class="absolute top-[-20%] left-[-10%] w-[50%] h-[50%] rounded-full bg-brand-600/20 blur-[150px]"></div>
+        <div class="absolute bottom-[-10%] right-[-10%] w-[40%] h-[40%] rounded-full bg-purple/10 blur-[150px] animate-pulse-glow"></div>
+    </div>
+
+    <!-- Toast Container -->
+    <div id="toast-container" class="fixed top-6 left-1/2 -translate-x-1/2 z-[9999] flex flex-col gap-3 w-full max-w-md px-4 pointer-events-none"></div>
+
+    <!-- API Config Modal (Hidden by default) -->
+    <div id="api-modal" class="fixed inset-0 z-[10000] bg-deep/90 backdrop-blur-sm hidden flex-col items-center justify-center px-4 transition-opacity opacity-0">
+        <div class="glass-card p-8 rounded-3xl max-w-lg w-full border border-slate-700 shadow-2xl transform scale-95 transition-transform" id="api-modal-content">
+            <div class="flex justify-between items-center mb-6">
+                <h3 class="text-2xl font-bold text-white flex items-center gap-3"><i class="fa-solid fa-key text-warning"></i> Engine Configuration</h3>
+                <button onclick="toggleApiModal()" class="text-slate-400 hover:text-white"><i class="fa-solid fa-xmark text-xl"></i></button>
+            </div>
+            <p class="text-sm text-slate-400 mb-6 leading-relaxed">To unleash the full power of the AI Script Generator and Chatbot, enter your Google Gemini API Key. <br><br>If left blank, the system will seamlessly use the <strong class="text-brand-400">Offline Air-Gapped Strategy Engine</strong>.</p>
+            <div class="space-y-4">
+                <div>
+                    <label class="block text-xs font-bold text-slate-500 uppercase tracking-widest mb-2">Gemini API Key</label>
+                    <input type="password" id="api-key-input" class="w-full bg-deep border border-slate-700 rounded-xl py-3 px-4 text-sm text-white focus:outline-none focus:border-brand-500 transition-all shadow-inner" placeholder="AIzaSy...">
+                </div>
+                <button onclick="saveApiKey()" class="w-full bg-gradient-to-r from-brand-600 to-brand-500 hover:to-brand-400 text-white font-bold py-3 rounded-xl transition-all shadow-lg shadow-brand-500/20">
+                    Save Configuration
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Sidebar Navigation -->
+    <aside class="w-[280px] glass-panel border-r border-slate-800/60 hidden lg:flex flex-col h-full relative z-40">
+        <div class="p-6 border-b border-slate-800/60 relative overflow-hidden">
+            <div class="flex items-center gap-3 relative z-10">
+                <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-brand-400 to-purple flex items-center justify-center shadow-[0_0_20px_rgba(14,165,233,0.4)] border border-white/20">
+                    <i class="fa-solid fa-user-doctor text-white text-xl"></i>
+                </div>
+                <div class="flex flex-col">
+                    <h1 class="text-xl font-bold text-white tracking-tight leading-none mb-1">Whitecoat</h1>
+                    <h1 class="text-xl font-black text-gradient leading-none">Achievers</h1>
+                </div>
+            </div>
+            
+            <!-- System Status Widget -->
+            <div class="mt-5 bg-deep/80 rounded-xl p-3 border border-slate-700/50 shadow-inner">
+                <div class="flex justify-between items-center mb-2">
+                    <span class="text-[10px] text-slate-400 font-bold tracking-widest uppercase">AI Core Status</span>
+                    <span id="ai-status-indicator" class="flex items-center gap-1.5 text-[10px] text-warning font-bold uppercase"><span class="w-2 h-2 rounded-full bg-warning animate-pulse"></span> Offline Engine</span>
+                </div>
+                <button onclick="toggleApiModal()" class="w-full py-1.5 rounded-lg border border-slate-700 hover:border-brand-500 hover:bg-brand-500/10 text-xs font-semibold text-slate-300 transition-all flex justify-center items-center gap-2">
+                    <i class="fa-solid fa-gear"></i> Configure API
+                </button>
+            </div>
+        </div>
+        
+        <nav class="flex-1 py-6 px-4 space-y-2 overflow-y-auto custom-scrollbar">
+            <p class="text-[10px] font-bold text-slate-500 uppercase tracking-widest mb-3 px-4">Mission Control</p>
+            <button onclick="switchTab('dashboard')" id="tab-dashboard" class="w-full flex items-center gap-3 px-4 py-3.5 text-slate-400 hover:text-white rounded-xl transition-all font-semibold group nav-active border border-transparent">
+                <i class="fa-solid fa-chart-pie w-6 text-center group-hover:text-brand-400 transition-colors"></i> Overview Dashboard
+            </button>
+            <button onclick="switchTab('calendar')" id="tab-calendar" class="w-full flex items-center gap-3 px-4 py-3.5 text-slate-400 hover:text-white rounded-xl transition-all font-semibold group border border-transparent hover:bg-slate-800/40">
+                <i class="fa-solid fa-timeline w-6 text-center group-hover:text-brand-400 transition-colors"></i> 15-Day Funnel Map
+            </button>
+            <button onclick="switchTab('vault')" id="tab-vault" class="w-full flex items-center gap-3 px-4 py-3.5 text-slate-400 hover:text-white rounded-xl transition-all font-semibold group border border-transparent hover:bg-slate-800/40">
+                <i class="fa-solid fa-database w-6 text-center group-hover:text-brand-400 transition-colors"></i> 50+ Topic Vault
+            </button>
+
+            <div class="my-5 border-t border-slate-800/50 mx-4"></div>
+            
+            <p class="text-[10px] font-bold text-slate-500 uppercase tracking-widest mb-3 px-4">Advanced Intelligence</p>
+            <button onclick="switchTab('analytics')" id="tab-analytics" class="w-full flex items-center gap-3 px-4 py-3.5 text-slate-400 hover:text-white rounded-xl transition-all font-semibold group border border-transparent hover:bg-slate-800/40">
+                <i class="fa-solid fa-chart-network w-6 text-center group-hover:text-brand-400 transition-colors"></i> Growth Analytics
+            </button>
+            <button onclick="switchTab('script-gen')" id="tab-script-gen" class="w-full flex items-center gap-3 px-4 py-3.5 text-slate-400 hover:text-white rounded-xl transition-all font-semibold group border border-transparent hover:bg-slate-800/40 relative overflow-hidden">
+                <div class="absolute inset-0 bg-gradient-to-r from-brand-500/5 to-purple/5 translate-x-[-100%] group-hover:translate-x-0 transition-transform duration-500"></div>
+                <i class="fa-solid fa-microchip w-6 text-center group-hover:text-brand-400 transition-colors relative z-10"></i> 
+                <span class="relative z-10">AI Script Studio</span>
+                <span class="absolute right-2 top-1/2 -translate-y-1/2 bg-brand-600 text-white text-[8px] font-black px-1.5 py-0.5 rounded uppercase tracking-wider shadow-[0_0_10px_rgba(14,165,233,0.5)]">Pro</span>
+            </button>
+        </nav>
+
+        <div class="p-4 border-t border-slate-800/60 bg-deep/50 backdrop-blur-md">
+            <div class="bg-surfaceLight/30 p-4 rounded-xl border border-slate-700/50">
+                <p class="text-[9px] text-slate-400 font-bold uppercase tracking-widest mb-1">Target Niche</p>
+                <p class="text-xs text-brand-100 font-semibold leading-snug">Assam Non-NEET Medical (SSUHS, BSc Nursing, GNM, Pharmacy, AAU)</p>
+            </div>
+        </div>
+    </aside>
+
+    <!-- Main View Area -->
+    <main class="flex-1 h-full overflow-y-auto relative z-10 scroll-smooth custom-scrollbar">
+        
+        <!-- Mobile Header -->
+        <header class="lg:hidden glass-panel border-b border-slate-800 p-4 sticky top-0 z-50 flex justify-between items-center shadow-xl">
+            <div class="flex items-center gap-3">
+                <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-brand-500 to-purple flex items-center justify-center shadow-lg border border-white/10">
+                    <i class="fa-solid fa-user-doctor text-white text-sm"></i>
+                </div>
+                <h1 class="text-lg font-bold text-white tracking-tight">Whitecoat<span class="text-brand-400">Achievers</span></h1>
+            </div>
+            <div class="flex gap-2">
+                <button onclick="toggleApiModal()" class="text-slate-400 hover:text-white bg-slate-800 p-2 rounded-lg"><i class="fa-solid fa-gear"></i></button>
+                <button id="mobile-menu-btn" class="text-slate-400 hover:text-white bg-slate-800 p-2 rounded-lg"><i class="fa-solid fa-bars"></i></button>
+            </div>
+        </header>
+
+        <div class="p-4 sm:p-6 lg:p-10 max-w-[1800px] mx-auto space-y-10 pb-40">
+            
+            <!-- ================= VIEW: COMMAND CENTER ================= -->
+            <section id="view-dashboard" class="block space-y-10 animate-fade-in-up">
+                
+                <!-- Hero Banner -->
+                <div class="glass-card rounded-[2.5rem] p-8 lg:p-16 relative overflow-hidden flex flex-col xl:flex-row justify-between items-start xl:items-center gap-12 border border-slate-700/60 shadow-2xl shadow-brand-900/20">
+                    <div class="absolute top-0 right-0 w-[800px] h-[800px] bg-[radial-gradient(circle_at_top_right,rgba(56,189,248,0.15),transparent_50%)] pointer-events-none"></div>
+                    <div class="absolute bottom-0 left-0 w-[500px] h-[500px] bg-[radial-gradient(circle_at_bottom_left,rgba(168,85,247,0.1),transparent_50%)] pointer-events-none"></div>
+                    
+                    <div class="relative z-10 max-w-4xl">
+                        <div class="flex flex-wrap items-center gap-3 mb-6">
+                            <span class="inline-flex items-center gap-2 px-4 py-1.5 bg-brand-500/10 border border-brand-500/30 text-brand-400 text-xs font-black rounded-full tracking-widest uppercase shadow-[0_0_20px_rgba(56,189,248,0.2)] backdrop-blur-md">
+                                <i class="fa-solid fa-rocket animate-float"></i> Operation Non-NEET
+                            </span>
+                            <span class="inline-flex items-center gap-2 px-4 py-1.5 bg-purple/10 border border-purple/30 text-purple-400 text-xs font-black rounded-full tracking-widest uppercase backdrop-blur-md">
+                                <i class="fa-solid fa-filter"></i> 3-Stage Funnel
+                            </span>
+                        </div>
+                        <h2 class="text-5xl sm:text-6xl lg:text-[5rem] font-black text-white mb-6 tracking-tight leading-[1.05]">
+                            Total Market <br><span class="text-gradient-shimmer">Domination</span> in Assam.
+                        </h2>
+                        <p class="text-slate-300 text-lg sm:text-xl leading-relaxed font-medium max-w-3xl border-l-4 border-brand-500 pl-4">
+                            Deploying a 45-video aggressive content matrix across YouTube and Facebook to capture the highly-intent nursing, paramedical, and agriculture student demographic.
+                        </p>
+                    </div>
+                    
+                    <div class="relative z-10 shrink-0 bg-deep/80 p-8 rounded-[2rem] border border-slate-700 backdrop-blur-2xl w-full xl:w-auto shadow-2xl flex flex-col items-center xl:items-end group hover:border-brand-500/50 transition-colors">
+                        <div class="absolute inset-0 bg-gradient-to-br from-brand-500/5 to-transparent rounded-[2rem] opacity-0 group-hover:opacity-100 transition-opacity"></div>
+                        <p class="text-sm text-slate-400 mb-2 font-black uppercase tracking-widest relative z-10">Target Lead Capture</p>
+                        <p class="text-6xl sm:text-8xl font-black text-white drop-shadow-[0_0_30px_rgba(56,189,248,0.4)] relative z-10 tracking-tighter">15k<span class="text-3xl text-brand-400 ml-1">+</span></p>
+                        <div class="mt-6 flex items-center justify-center xl:justify-end gap-2 text-accent-400 text-sm font-bold bg-accent-500/10 px-5 py-2.5 rounded-xl border border-accent-500/20 w-full relative z-10">
+                            <i class="fa-solid fa-arrow-trend-up"></i> Projected 10% Batch Conversion
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Advanced KPI Grid -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <div class="glass-card p-6 rounded-2xl group stagger-1 animate-fade-in-up border-b-4 border-b-transparent hover:border-b-brand-400">
+                        <div class="flex justify-between items-start mb-4">
+                            <div class="w-14 h-14 flex items-center justify-center bg-deep border border-slate-700 rounded-2xl text-brand-400 group-hover:scale-110 transition-transform shadow-inner"><i class="fa-solid fa-eye text-2xl"></i></div>
+                            <span class="text-[10px] font-black text-accent-400 bg-accent-400/10 px-3 py-1 rounded-lg uppercase tracking-wider">Top Funnel</span>
+                        </div>
+                        <h3 class="text-slate-400 text-xs font-bold uppercase tracking-widest mb-1">Brand Impressions</h3>
+                        <p class="text-4xl font-black text-white tracking-tight">3.2M</p>
+                    </div>
+                    <div class="glass-card p-6 rounded-2xl group stagger-2 animate-fade-in-up border-b-4 border-b-transparent hover:border-b-indigo-400">
+                        <div class="flex justify-between items-start mb-4">
+                            <div class="w-14 h-14 flex items-center justify-center bg-deep border border-slate-700 rounded-2xl text-indigo-400 group-hover:scale-110 transition-transform shadow-inner"><i class="fa-brands fa-facebook text-2xl"></i></div>
+                            <span class="text-[10px] font-black text-accent-400 bg-accent-400/10 px-3 py-1 rounded-lg uppercase tracking-wider">Parent Reach</span>
+                        </div>
+                        <h3 class="text-slate-400 text-xs font-bold uppercase tracking-widest mb-1">FB Reels Traffic</h3>
+                        <p class="text-4xl font-black text-white tracking-tight">1.5M</p>
+                    </div>
+                    <div class="glass-card p-6 rounded-2xl group stagger-3 animate-fade-in-up border-b-4 border-b-transparent hover:border-b-alert">
+                        <div class="flex justify-between items-start mb-4">
+                            <div class="w-14 h-14 flex items-center justify-center bg-deep border border-slate-700 rounded-2xl text-alert group-hover:scale-110 transition-transform shadow-inner"><i class="fa-brands fa-youtube text-2xl"></i></div>
+                            <span class="text-[10px] font-black text-accent-400 bg-accent-400/10 px-3 py-1 rounded-lg uppercase tracking-wider">Student Reach</span>
+                        </div>
+                        <h3 class="text-slate-400 text-xs font-bold uppercase tracking-widest mb-1">YT Shorts/Longs</h3>
+                        <p class="text-4xl font-black text-white tracking-tight">1.7M</p>
+                    </div>
+                    <div class="glass-card p-6 rounded-2xl group stagger-4 animate-fade-in-up border-b-4 border-b-transparent hover:border-b-accent-400">
+                        <div class="flex justify-between items-start mb-4">
+                            <div class="w-14 h-14 flex items-center justify-center bg-deep border border-slate-700 rounded-2xl text-accent-400 group-hover:scale-110 transition-transform shadow-inner"><i class="fa-solid fa-graduation-cap text-2xl"></i></div>
+                            <span class="text-[10px] font-black text-accent-400 bg-accent-400/10 px-3 py-1 rounded-lg uppercase tracking-wider">Bottom Funnel</span>
+                        </div>
+                        <h3 class="text-slate-400 text-xs font-bold uppercase tracking-widest mb-1">Master Batch Sales</h3>
+                        <p class="text-4xl font-black text-white tracking-tight">1,500</p>
+                    </div>
+                </div>
+
+                <!-- Psychology Framework -->
+                <div class="glass-card p-8 md:p-12 rounded-[2rem] relative overflow-hidden border border-slate-700/50">
+                    <h3 class="text-3xl font-black text-white mb-10 flex items-center gap-4 relative z-10">
+                        <div class="w-14 h-14 rounded-2xl bg-brand-500/20 flex items-center justify-center border border-brand-500/30 text-brand-400 shadow-[0_0_15px_rgba(56,189,248,0.3)]"><i class="fa-solid fa-brain text-2xl"></i></div>
+                        The Psychological Funnel Framework
+                    </h3>
+                    
+                    <div class="grid lg:grid-cols-3 gap-8 relative z-10">
+                        <!-- Stage 1 -->
+                        <div class="bg-deep/60 p-8 rounded-3xl border border-slate-700/80 hover:border-brand-400/50 transition-all duration-300 relative group hover:-translate-y-2 shadow-lg">
+                            <div class="absolute inset-0 bg-gradient-to-b from-brand-500/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity rounded-3xl"></div>
+                            <div class="flex items-center justify-between mb-6">
+                                <span class="bg-brand-500 text-white w-10 h-10 rounded-xl flex items-center justify-center font-black text-lg shadow-[0_0_15px_rgba(14,165,233,0.5)]">1</span>
+                                <span class="badge-aw px-3 py-1 rounded-lg text-xs font-bold uppercase tracking-widest"><i class="fa-solid fa-eye"></i> Discovery</span>
+                            </div>
+                            <h4 class="text-2xl font-bold text-white mb-3">Attention Stage</h4>
+                            <p class="text-sm text-slate-400 leading-relaxed mb-6 font-medium">Capture broad intent. Users search for "salary", "lifestyle", or "what to do after 12th". Hook them with high-paying Govt jobs without NEET.</p>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="text-[10px] font-black uppercase tracking-widest px-3 py-1.5 bg-slate-800 rounded-lg text-slate-300 border border-slate-700">Salary Reveal</span>
+                                <span class="text-[10px] font-black uppercase tracking-widest px-3 py-1.5 bg-slate-800 rounded-lg text-slate-300 border border-slate-700">GMCH Vlogs</span>
+                            </div>
+                        </div>
+
+                        <!-- Stage 2 -->
+                        <div class="bg-deep/60 p-8 rounded-3xl border border-slate-700/80 hover:border-warning/50 transition-all duration-300 relative group hover:-translate-y-2 shadow-lg">
+                            <div class="absolute inset-0 bg-gradient-to-b from-warning/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity rounded-3xl"></div>
+                            <div class="flex items-center justify-between mb-6">
+                                <span class="bg-warning text-deep w-10 h-10 rounded-xl flex items-center justify-center font-black text-lg shadow-[0_0_15px_rgba(251,191,36,0.5)]">2</span>
+                                <span class="badge-cl px-3 py-1 rounded-lg text-xs font-bold uppercase tracking-widest"><i class="fa-solid fa-route"></i> Clarity</span>
+                            </div>
+                            <h4 class="text-2xl font-bold text-white mb-3">Pathway Stage</h4>
+                            <p class="text-sm text-slate-400 leading-relaxed mb-6 font-medium">Build authority. They want the career, now explain the "How". Demystify SSUHS, Nursing Entrance, Eligibility, and Admission processes.</p>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="text-[10px] font-black uppercase tracking-widest px-3 py-1.5 bg-slate-800 rounded-lg text-slate-300 border border-slate-700">Exam Guides</span>
+                                <span class="text-[10px] font-black uppercase tracking-widest px-3 py-1.5 bg-slate-800 rounded-lg text-slate-300 border border-slate-700">Eligibility</span>
+                            </div>
+                        </div>
+
+                        <!-- Stage 3 -->
+                        <div class="bg-deep/60 p-8 rounded-3xl border border-slate-700/80 hover:border-accent-400/50 transition-all duration-300 relative group hover:-translate-y-2 shadow-lg">
+                            <div class="absolute inset-0 bg-gradient-to-b from-accent-500/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity rounded-3xl"></div>
+                            <div class="flex items-center justify-between mb-6">
+                                <span class="bg-accent-500 text-white w-10 h-10 rounded-xl flex items-center justify-center font-black text-lg shadow-[0_0_15px_rgba(16,185,129,0.5)]">3</span>
+                                <span class="badge-cv px-3 py-1 rounded-lg text-xs font-bold uppercase tracking-widest"><i class="fa-solid fa-bolt"></i> Conversion</span>
+                            </div>
+                            <h4 class="text-2xl font-bold text-white mb-3">Action Stage</h4>
+                            <p class="text-sm text-slate-400 leading-relaxed mb-6 font-medium">High urgency. The exam is close. Provide specific syllabus hacks, PYQ analysis, and aggressively pitch the Master Batch.</p>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="text-[10px] font-black uppercase tracking-widest px-3 py-1.5 bg-slate-800 rounded-lg text-slate-300 border border-slate-700">Syllabus Hacks</span>
+                                <span class="text-[10px] font-black uppercase tracking-widest px-3 py-1.5 bg-slate-800 rounded-lg text-slate-300 border border-slate-700">Course Pitch</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ================= VIEW: CALENDAR (45 ITEMS) ================= -->
+            <section id="view-calendar" class="hidden space-y-8 animate-fade-in-up">
+                <div class="glass-card p-8 md:p-12 rounded-[2rem] flex flex-col xl:flex-row justify-between xl:items-end gap-8 relative overflow-hidden border border-slate-700">
+                    <div class="absolute top-0 right-0 w-[600px] h-[600px] bg-gradient-to-l from-brand-600/10 to-transparent blur-[100px] pointer-events-none"></div>
+                    <div class="relative z-10 max-w-4xl">
+                        <span class="inline-block px-4 py-1.5 bg-brand-500/20 border border-brand-500/30 text-brand-400 text-xs font-bold rounded-full mb-5 tracking-widest uppercase">The 15-Day Masterplan</span>
+                        <h2 class="text-4xl sm:text-5xl font-black text-white mb-4 tracking-tight">45-Post Execution Matrix</h2>
+                        <p class="text-slate-300 text-lg leading-relaxed font-medium">3 posts daily (Morning Short, Afternoon Long Form, Evening Reel) meticulously structured to pull users down the funnel.</p>
+                    </div>
+                    <div class="flex flex-wrap gap-4 shrink-0 relative z-10">
+                        <button onclick="exportToCSV('calendar')" class="btn-cyber flex items-center justify-center gap-3 px-8 py-4 rounded-xl text-white font-bold transition-all shadow-[0_0_20px_rgba(14,165,233,0.3)]">
+                            <i class="fa-solid fa-cloud-arrow-down"></i> Download CSV Matrix
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Calendar Headers -->
+                <div class="flex flex-col gap-4" id="calendar-container">
+                    <!-- Populated by JS -->
+                </div>
+            </section>
+
+            <!-- ================= VIEW: 50+ TOPIC VAULT ================= -->
+            <section id="view-vault" class="hidden space-y-8 animate-fade-in-up">
+                <div class="glass-card p-8 md:p-12 rounded-[2rem] flex flex-col lg:flex-row justify-between lg:items-end gap-8 relative overflow-hidden border border-slate-700">
+                    <div class="relative z-10 max-w-3xl">
+                        <span class="inline-block px-4 py-1.5 bg-purple/20 border border-purple/30 text-purple-400 text-xs font-bold rounded-full mb-5 tracking-widest uppercase">Colossal Knowledge Base</span>
+                        <h2 class="text-4xl sm:text-5xl font-black text-white mb-4 tracking-tight">50+ Topic Bilingual Vault</h2>
+                        <p class="text-slate-300 text-lg leading-relaxed font-medium">A massive repository of heavily researched titles, categorized by stage, featuring high-converting Assamese spoken hooks.</p>
+                    </div>
+                    <div class="relative w-full lg:w-[450px] shrink-0 z-10">
+                        <i class="fa-solid fa-magnifying-glass absolute left-6 top-1/2 -translate-y-1/2 text-slate-400 text-xl"></i>
+                        <input type="text" id="searchInput" onkeyup="filterVault()" placeholder="Search topics, Assamese hooks, tags..." class="w-full bg-deep/80 border border-slate-600 rounded-2xl py-5 pl-16 pr-6 text-base text-white focus:outline-none focus:border-brand-500 focus:ring-2 focus:ring-brand-500/30 transition-all shadow-inner backdrop-blur-md">
+                    </div>
+                </div>
+
+                <!-- Filters -->
+                <div class="flex flex-wrap gap-3 p-3 bg-deep/40 rounded-2xl border border-slate-800/80 backdrop-blur-sm" id="vault-filters">
+                    <!-- Populated via JS -->
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 2xl:grid-cols-3 gap-6" id="vault-grid">
+                    <!-- Populated via JS -->
+                </div>
+            </section>
+
+            <!-- ================= VIEW: ANALYTICS (SVG) ================= -->
+            <section id="view-analytics" class="hidden space-y-8 animate-fade-in-up">
+                <div class="glass-card p-8 md:p-12 rounded-[2rem] relative overflow-hidden border border-slate-700">
+                    <div class="absolute right-0 top-0 w-1/2 h-full bg-gradient-to-l from-brand-900/30 to-transparent pointer-events-none"></div>
+                    <h2 class="text-4xl sm:text-5xl font-black text-white mb-4 tracking-tight relative z-10">Predictive Analytics Engine</h2>
+                    <p class="text-slate-300 text-lg relative z-10 max-w-3xl font-medium">Live simulated forecasting models based on historical Assam educational tech data mapping the 15-day sprint.</p>
+                </div>
+
+                <div class="grid xl:grid-cols-2 gap-8">
+                    <!-- Chart 1 -->
+                    <div class="glass-card p-8 rounded-[2rem] relative border border-slate-700">
+                        <div class="flex justify-between items-center mb-8">
+                            <h3 class="text-2xl font-bold text-white flex items-center gap-3"><i class="fa-solid fa-chart-area text-brand-400"></i> Traffic Trajectory</h3>
+                            <span class="text-[10px] font-black bg-slate-800 px-3 py-1.5 rounded-lg text-slate-400 border border-slate-700 tracking-widest uppercase">Cumulative Views</span>
+                        </div>
+                        <div class="h-[350px] w-full relative bg-deep rounded-2xl border border-slate-800/80 p-6 shadow-inner" id="sub-chart-container">
+                            <!-- Pure SVG Logic via JS -->
+                        </div>
+                    </div>
+                    <!-- Chart 2 -->
+                    <div class="glass-card p-8 rounded-[2rem] relative border border-slate-700">
+                        <div class="flex justify-between items-center mb-8">
+                            <h3 class="text-2xl font-bold text-white flex items-center gap-3"><i class="fa-solid fa-filter text-purple"></i> Funnel Attrition</h3>
+                            <span class="text-[10px] font-black bg-slate-800 px-3 py-1.5 rounded-lg text-slate-400 border border-slate-700 tracking-widest uppercase">Drop-off Rate</span>
+                        </div>
+                        <div class="h-[350px] w-full relative bg-deep rounded-2xl border border-slate-800/80 p-6 flex items-end justify-around shadow-inner gap-4" id="funnel-chart-container">
+                            <!-- Pure Div Layout via JS -->
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ================= VIEW: SCRIPT GENERATOR ================= -->
+            <section id="view-script-gen" class="hidden space-y-8 animate-fade-in-up">
+                 <div class="glass-card p-8 lg:p-12 rounded-[2rem] relative overflow-hidden border border-slate-700">
+                    <div class="absolute top-0 right-0 w-full h-full bg-[radial-gradient(circle_at_top_right,rgba(14,165,233,0.1),transparent_60%)] pointer-events-none"></div>
+                    
+                    <div class="flex flex-col md:flex-row items-start md:items-center gap-8 mb-12 relative z-10">
+                        <div class="w-24 h-24 rounded-3xl bg-gradient-to-br from-brand-500 to-purple flex items-center justify-center shadow-[0_0_40px_rgba(168,85,247,0.4)] text-white text-4xl border border-white/20">
+                            <i class="fa-solid fa-microchip"></i>
+                        </div>
+                        <div>
+                            <h2 class="text-4xl sm:text-5xl font-black text-white tracking-tight mb-3">AI Script Studio Pro</h2>
+                            <p class="text-slate-300 text-lg font-medium">Configure parameters to synthesize high-retention, B-Roll structured scripts. Powered by <span id="gen-status-text" class="text-brand-400 font-bold">Local Knowledge Engine</span>.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="grid xl:grid-cols-12 gap-8 relative z-10">
+                        <!-- Advanced Controls -->
+                        <div class="xl:col-span-4 space-y-6 bg-deep/80 p-8 rounded-[2rem] border border-slate-700/80 shadow-2xl">
+                            <div>
+                                <label class="block text-xs font-black text-slate-400 uppercase tracking-widest mb-3">Target Concept / Title</label>
+                                <input type="text" id="script-topic" class="w-full bg-surface border border-slate-600 rounded-xl py-4 px-5 text-sm text-white focus:outline-none focus:border-brand-500 transition-all font-medium" placeholder="e.g. Secret Biology Chapters for SSUHS">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-black text-slate-400 uppercase tracking-widest mb-3">Video Format</label>
+                                <select id="script-format" class="w-full bg-surface border border-slate-600 rounded-xl py-4 px-5 text-sm text-white focus:outline-none focus:border-brand-500 transition-all font-medium appearance-none">
+                                    <option value="High-Retention YouTube Short (< 60s)">High-Retention YouTube Short (< 60s)</option>
+                                    <option value="Long Form Educational (8-10 mins)">Long Form Educational (8-10 mins)</option>
+                                    <option value="Authentic POV Vlog Style">Authentic POV Vlog Style</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-black text-slate-400 uppercase tracking-widest mb-3">Funnel Psychology (Tone)</label>
+                                <select id="script-tone" class="w-full bg-surface border border-slate-600 rounded-xl py-4 px-5 text-sm text-white focus:outline-none focus:border-brand-500 transition-all font-medium appearance-none">
+                                    <option value="Discovery (Shocking, Broad, Salary focused)">Discovery (Shocking, Broad, Salary focused)</option>
+                                    <option value="Clarity (Trust-building, Explanatory, Calm)">Clarity (Trust-building, Explanatory, Calm)</option>
+                                    <option value="Conversion (Urgent, Hacks, Course Pitch)">Conversion (Urgent, Hacks, Course Pitch)</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-black text-slate-400 uppercase tracking-widest mb-3">B-Roll Intensity</label>
+                                <input type="range" min="1" max="3" value="2" class="w-full h-2 bg-slate-700 rounded-lg appearance-none cursor-pointer accent-brand-500">
+                                <div class="flex justify-between text-[10px] text-slate-500 font-bold mt-2 uppercase"><span>Low</span><span>Balanced</span><span>Cinematic</span></div>
+                            </div>
+                            <button onclick="generateScript()" id="generate-script-btn" class="btn-cyber w-full text-white font-black text-lg py-5 px-6 rounded-xl transition-all shadow-lg flex justify-center items-center gap-3 mt-4">
+                                <i class="fa-solid fa-bolt"></i> Synthesize Script
+                            </button>
+                        </div>
+                        
+                        <!-- Professional Output Area -->
+                        <div class="xl:col-span-8 flex flex-col h-[700px] bg-[#030712] border border-slate-700 rounded-[2rem] overflow-hidden relative shadow-2xl">
+                            <div class="bg-surface/80 border-b border-slate-800 p-5 flex justify-between items-center backdrop-blur-md">
+                                <div class="flex items-center gap-3">
+                                    <div class="flex gap-1.5">
+                                        <div class="w-3 h-3 rounded-full bg-alert"></div>
+                                        <div class="w-3 h-3 rounded-full bg-warning"></div>
+                                        <div class="w-3 h-3 rounded-full bg-accent-500"></div>
+                                    </div>
+                                    <span class="text-sm font-bold text-slate-400 ml-2 tracking-widest uppercase font-mono">Terminal_Output.txt</span>
+                                </div>
+                                <div class="flex gap-3">
+                                    <button onclick="toggleTeleprompter()" class="text-xs font-bold bg-brand-600/20 hover:bg-brand-600/40 text-brand-400 px-4 py-2 rounded-lg transition-colors border border-brand-500/30 flex items-center gap-2"><i class="fa-solid fa-tv"></i> Teleprompter</button>
+                                    <button onclick="copyScript()" class="text-xs font-bold bg-slate-800 hover:bg-slate-700 text-white px-4 py-2 rounded-lg transition-colors border border-slate-600 flex items-center gap-2"><i class="fa-regular fa-copy"></i> Copy</button>
+                                </div>
+                            </div>
+                            
+                            <!-- Loader -->
+                            <div id="script-loader" class="absolute inset-0 z-20 bg-[#030712]/95 backdrop-blur-xl hidden flex-col items-center justify-center">
+                                <div class="relative w-24 h-24 mb-8">
+                                    <div class="absolute inset-0 border-4 border-slate-800 rounded-full"></div>
+                                    <div class="absolute inset-0 border-4 border-brand-500 rounded-full border-t-transparent animate-spin"></div>
+                                    <i class="fa-solid fa-microchip absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 text-2xl text-brand-400 animate-pulse"></i>
+                                </div>
+                                <h3 class="text-2xl font-black text-white mb-2">Compiling Directives</h3>
+                                <p class="text-slate-400 text-base font-medium" id="loader-text">Loading Assam Context Parameters...</p>
+                            </div>
+                            
+                            <!-- Main Textarea -->
+                            <textarea id="script-output" class="flex-1 w-full bg-transparent text-slate-300 p-8 resize-none focus:outline-none text-base lg:text-lg leading-relaxed font-medium custom-scrollbar" placeholder="// Initialize synthesis to generate a complete, structurally formatted script here.
+// Includes Assamese Hooks, B-Roll Cues, and Call-to-Actions."></textarea>
+                            
+                            <!-- Teleprompter Overlay -->
+                            <div id="teleprompter-view" class="absolute inset-0 z-10 bg-black hidden flex-col items-center p-10 pt-20 overflow-y-auto">
+                                <button onclick="toggleTeleprompter()" class="absolute top-6 right-6 text-white bg-slate-800 p-3 rounded-full hover:bg-alert transition-colors"><i class="fa-solid fa-xmark text-xl"></i></button>
+                                <div class="w-full max-w-3xl text-center space-y-8">
+                                    <p class="text-warning text-2xl font-bold uppercase tracking-widest mb-10">--- REC ---</p>
+                                    <div id="teleprompter-content" class="text-4xl font-black text-white leading-snug whitespace-pre-wrap font-sans"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                 </div>
+            </section>
+
+        </div>
+    </main>
+
+    <!-- ================= ADVANCED CHATBOT WIDGET ================= -->
+    <div class="fixed bottom-8 right-8 z-50 flex flex-col items-end">
+        
+        <!-- Chat Window -->
+        <div id="chat-window" class="hidden w-[420px] h-[700px] glass-card border border-slate-700/80 rounded-[2.5rem] shadow-[0_30px_60px_-15px_rgba(0,0,0,0.8)] flex-col overflow-hidden mb-6 transition-all duration-400 origin-bottom-right transform scale-95 opacity-0 data-[state=open]:scale-100 data-[state=open]:opacity-100">
+            <!-- Header -->
+            <div class="bg-deep/90 backdrop-blur-md p-6 flex justify-between items-center border-b border-slate-800 shadow-md relative overflow-hidden">
+                <div class="absolute top-0 right-0 w-32 h-32 bg-brand-500/10 rounded-full blur-xl -mr-16 -mt-16 pointer-events-none"></div>
+                <div class="flex items-center gap-4 relative z-10">
+                    <div class="relative">
+                        <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-brand-500 to-purple p-[1px] shadow-lg">
+                            <div class="w-full h-full bg-deep rounded-[15px] flex items-center justify-center">
+                                <i class="fa-solid fa-robot text-brand-400 text-2xl"></i>
+                            </div>
+                        </div>
+                        <div class="absolute -bottom-1 -right-1 w-4 h-4 bg-accent-500 border-[3px] border-deep rounded-full"></div>
+                    </div>
+                    <div>
+                        <h3 class="text-lg font-black text-white tracking-wide leading-tight">Strategy Copilot</h3>
+                        <p id="chat-status-text" class="text-[10px] text-accent-500 font-bold uppercase tracking-widest mt-1.5 flex items-center gap-1.5">
+                            <span class="w-1.5 h-1.5 rounded-full bg-accent-500 animate-pulse"></span> Local Engine Active
+                        </p>
+                    </div>
+                </div>
+                <div class="flex gap-2 relative z-10">
+                    <button onclick="clearChat()" class="w-10 h-10 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-400 hover:text-white transition-colors flex items-center justify-center shadow-inner" title="Wipe Memory"><i class="fa-solid fa-trash-can text-sm"></i></button>
+                    <button onclick="toggleChat()" class="w-10 h-10 rounded-xl bg-slate-800 hover:bg-alert/20 text-slate-400 hover:text-alert transition-colors flex items-center justify-center shadow-inner"><i class="fa-solid fa-xmark text-lg"></i></button>
+                </div>
+            </div>
+            
+            <!-- Quick Chips -->
+            <div class="bg-surface p-3 flex gap-2 overflow-x-auto custom-scrollbar border-b border-slate-800 hide-scrollbar">
+                <button onclick="document.getElementById('chat-input').value='Give me a Viral Hook for Nursing Salary'; handleChatSubmit(new Event('submit'));" class="shrink-0 text-[10px] font-black uppercase tracking-widest bg-slate-800 hover:bg-brand-600/20 text-slate-300 hover:text-brand-400 px-3 py-1.5 rounded-lg border border-slate-700 transition-colors whitespace-nowrap">🔥 Viral Hook</button>
+                <button onclick="document.getElementById('chat-input').value='What are SSUHS Cutoffs?'; handleChatSubmit(new Event('submit'));" class="shrink-0 text-[10px] font-black uppercase tracking-widest bg-slate-800 hover:bg-warning/20 text-slate-300 hover:text-warning px-3 py-1.5 rounded-lg border border-slate-700 transition-colors whitespace-nowrap">📊 SSUHS Cutoff</button>
+                <button onclick="document.getElementById('chat-input').value='Parent targeting ideas'; handleChatSubmit(new Event('submit'));" class="shrink-0 text-[10px] font-black uppercase tracking-widest bg-slate-800 hover:bg-purple/20 text-slate-300 hover:text-purple-400 px-3 py-1.5 rounded-lg border border-slate-700 transition-colors whitespace-nowrap">👨‍👩‍👧 Parent Ideas</button>
+            </div>
+
+            <!-- Messages Area -->
+            <div id="chat-messages" class="flex-1 overflow-y-auto p-6 space-y-6 bg-[#030712] scroll-smooth custom-scrollbar">
+                <!-- Content injected by JS -->
+            </div>
+
+            <!-- Typing Indicator -->
+            <div id="typing-indicator" class="hidden p-6 bg-[#030712]">
+                <div class="flex gap-4">
+                    <div class="w-10 h-10 rounded-2xl bg-brand-500/10 flex-shrink-0 flex items-center justify-center border border-brand-500/30">
+                        <i class="fa-solid fa-robot text-brand-400 text-sm"></i>
+                    </div>
+                    <div class="bg-slate-800 border border-slate-700 rounded-2xl rounded-tl-sm px-6 py-5 shadow-md w-fit">
+                        <svg width="28" height="14" viewBox="0 0 24 12" xmlns="http://www.w3.org/2000/svg">
+                            <circle class="typing-dot" cx="4" cy="6" r="3"/>
+                            <circle class="typing-dot" cx="12" cy="6" r="3"/>
+                            <circle class="typing-dot" cx="20" cy="6" r="3"/>
+                        </svg>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Input Area -->
+            <div class="p-5 bg-deep border-t border-slate-800">
+                <form id="chat-form" class="flex gap-3 relative" onsubmit="handleChatSubmit(event)">
+                    <input type="text" id="chat-input" placeholder="Ask Copilot..." class="flex-1 bg-surface border border-slate-700 rounded-2xl pl-5 pr-14 py-4 text-base text-white focus:outline-none focus:border-brand-500 focus:ring-2 focus:ring-brand-500/20 transition-all font-medium shadow-inner" autocomplete="off">
+                    <button type="submit" id="chat-submit-btn" class="absolute right-2 top-1/2 -translate-y-1/2 w-12 h-12 bg-gradient-to-br from-brand-500 to-brand-600 hover:from-brand-400 hover:to-brand-500 text-white rounded-xl flex items-center justify-center transition-all shadow-lg shadow-brand-500/30 transform hover:scale-105">
+                        <i class="fa-solid fa-paper-plane text-lg"></i>
+                    </button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Floating Action Button -->
+        <button id="chat-fab" onclick="toggleChat()" class="btn-cyber w-16 h-16 lg:w-20 lg:h-20 bg-deep rounded-full shadow-[0_10px_40px_rgba(14,165,233,0.4)] flex items-center justify-center text-white text-2xl lg:text-3xl transition-all duration-300 group relative z-50">
+            <i class="fa-solid fa-message group-hover:hidden transition-all"></i>
+            <i class="fa-solid fa-robot hidden group-hover:block transition-all"></i>
+            <span class="absolute top-0 right-0 flex h-4 w-4 lg:h-5 lg:w-5">
+              <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-alert opacity-75"></span>
+              <span class="relative inline-flex rounded-full h-4 w-4 lg:h-5 lg:w-5 bg-alert border-[3px] border-deep"></span>
+            </span>
+        </button>
+    </div>
+
+    <!-- ================= MASSIVE JAVASCRIPT ARCHITECTURE ================= -->
+    <script>
+        // --- 1. GLOBAL STATE & CONFIG ---
+        let currentApiKey = localStorage.getItem('gemini_api_key') || '';
+        const modelName = "gemini-2.5-flash-preview-09-2025";
+        
+        function updateSystemStatus() {
+            const statusInd = document.getElementById('ai-status-indicator');
+            const chatStatus = document.getElementById('chat-status-text');
+            const genStatus = document.getElementById('gen-status-text');
+            const keyInput = document.getElementById('api-key-input');
+            
+            keyInput.value = currentApiKey;
+
+            if(currentApiKey) {
+                statusInd.innerHTML = `<span class="w-2 h-2 rounded-full bg-accent-500 animate-pulse"></span> Gemini Live`;
+                statusInd.className = "flex items-center gap-1.5 text-[10px] text-accent-500 font-bold uppercase";
+                chatStatus.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-accent-500 animate-pulse"></span> Gemini Pro Active`;
+                chatStatus.className = "text-[10px] text-accent-500 font-bold uppercase tracking-widest mt-1.5 flex items-center gap-1.5";
+                genStatus.innerText = "Gemini Live API";
+                genStatus.className = "text-accent-400 font-bold";
+            } else {
+                statusInd.innerHTML = `<span class="w-2 h-2 rounded-full bg-warning animate-pulse"></span> Local Engine`;
+                statusInd.className = "flex items-center gap-1.5 text-[10px] text-warning font-bold uppercase";
+                chatStatus.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-warning animate-pulse"></span> Local Fallback`;
+                chatStatus.className = "text-[10px] text-warning font-bold uppercase tracking-widest mt-1.5 flex items-center gap-1.5";
+                genStatus.innerText = "Air-Gapped Local Engine";
+                genStatus.className = "text-warning font-bold";
+            }
+        }
+
+        function toggleApiModal() {
+            const modal = document.getElementById('api-modal');
+            const content = document.getElementById('api-modal-content');
+            if(modal.classList.contains('hidden')) {
+                modal.classList.remove('hidden');
+                modal.classList.add('flex');
+                setTimeout(() => {
+                    modal.classList.remove('opacity-0');
+                    content.classList.remove('scale-95');
+                }, 10);
+            } else {
+                modal.classList.add('opacity-0');
+                content.classList.add('scale-95');
+                setTimeout(() => {
+                    modal.classList.add('hidden');
+                    modal.classList.remove('flex');
+                }, 300);
+            }
+        }
+
+        function saveApiKey() {
+            const key = document.getElementById('api-key-input').value.trim();
+            localStorage.setItem('gemini_api_key', key);
+            currentApiKey = key;
+            updateSystemStatus();
+            toggleApiModal();
+            showToast(key ? "API Key Authenticated. Systems Live." : "Using Local Fallback Engine.", key ? "success" : "warning");
+        }
+
+        // --- 2. MASSIVE 50+ DATA VAULT ---
+        const vaultData = [
+            { stage: "Discovery", cat: "Career Discovery", en: "What To Do After Class 12 Science | Best Career Options", as: "Class 12 Science ৰ পিছত কি পঢ়িব?", hook: "Class 12 Science পাছ কৰিলে, এতিয়া কি পঢ়িব ভাবি পোৱা নাই নেকি?" },
+            { stage: "Discovery", cat: "Career Discovery", en: "Best Medical Courses After 12 Without NEET", as: "NEET নোহোৱাকৈ শ্ৰেষ্ঠ Medical Courses", hook: "NEET clear নহ'লেও ডাক্তৰী লাইনত যোৱাৰ বহুত ৰাস্তা আছে। এই ৫টা course চাওক।" },
+            { stage: "Discovery", cat: "Career Discovery", en: "Top Careers for Biology Students", as: "Biology ছাত্ৰ-ছাত্ৰীৰ বাবে শ্ৰেষ্ঠ কেৰিয়াৰ", hook: "Biology লৈ পঢ়িছে? কেৱল ডাক্তৰ নহয়, এইবোৰো পঢ়িব পাৰে।" },
+            { stage: "Discovery", cat: "Career Discovery", en: "Medical Courses Available in Assam After 12", as: "অসমত Class 12 ৰ পিছত Medical Courses", hook: "অসমৰ ভিতৰতে পঢ়ি মেডিকেল লাইনত কেৰিয়াৰ গঢ়িব বিচাৰে নেকি?" },
+            { stage: "Discovery", cat: "Career Discovery", en: "Best Government Job Careers in Medical Field", as: "Medical Field ত শ্ৰেষ্ঠ চৰকাৰী চাকৰি", hook: "পঢ়া শেষ হোৱাৰ লগে লগে চৰকাৰী চাকৰি পাব বিচাৰে নেকি?" },
+            { stage: "Discovery", cat: "Career Discovery", en: "Top 3 Courses for PCB Students in Assam", as: "PCB ৰ ছাত্ৰ-ছাত্ৰীৰ বাবে ৩টা শ্ৰেষ্ঠ Course", hook: "Physics, Chemistry, Biology আছে? এই ৩টা Course আপোনাৰ জীৱন সলনি কৰিব পাৰে।" },
+            { stage: "Discovery", cat: "Career Discovery", en: "Why Paramedical is the Future of Healthcare", as: "Paramedical কিয় Healthcare ৰ ভৱিষ্যত?", hook: "হাস্পতালত ডাক্তৰতকৈ বেছি প্ৰয়োজন Paramedical ষ্টাফৰ, কিয় জানেনে?" },
+            
+            { stage: "Clarity", cat: "Career Explainer", en: "BSc Nursing Career Guide | Salary, Jobs, Scope", as: "BSc Nursing: দৰমহা আৰু ভৱিষ্যত", hook: "BSc Nursing পঢ়িলে আচলতে কিমান লাভ হয়? সবিশেষ জানক।" },
+            { stage: "Clarity", cat: "Career Explainer", en: "GNM Nursing Career Guide | Eligibility, Path", as: "GNM Nursing ৰ সম্পূৰ্ণ তথ্য", hook: "GNM Nursing পঢ়িবলৈ কিমান নম্বৰ লাগে আৰু ইয়াৰ ভৱিষ্যত কি?" },
+            { stage: "Clarity", cat: "Career Explainer", en: "Pharmacy Career Guide | Salary & Opportunities", as: "Pharmacy কেৰিয়াৰ: দৰমহা আৰু চাকৰি", hook: "ফাৰ্মাচী পঢ়িলে কেৱল ঔষধৰ দোকান নহয়, লাখ টকীয়া চাকৰিও পোৱা যায়।" },
+            { stage: "Clarity", cat: "Career Explainer", en: "BSc Agriculture Career Guide | Govt Jobs", as: "কৃষি বিজ্ঞান (Agriculture) ত ভৱিষ্যত", hook: "কৃষি বিজ্ঞান পঢ়িলে চৰকাৰী চাকৰি পোৱাৰ chance কিমান থাকে?" },
+            { stage: "Clarity", cat: "Career Explainer", en: "Paramedical Careers | Best Hospital Jobs", as: "Paramedical পঢ়িলে Hospital ত চাকৰি", hook: "হাস্পতালত ডাক্তৰৰ বাহিৰেও বহুত ডাঙৰ পোষ্ট থাকে, জানেনে?" },
+            { stage: "Clarity", cat: "Career Explainer", en: "BMLT Course Full Details", as: "BMLT Course ৰ সম্পূৰ্ণ তথ্য", hook: "ৰক্ত পৰীক্ষা কৰা লেবত চাকৰি পাবলৈ BMLT পঢ়িব লাগে, কেনেকৈ পঢ়িব?" },
+            { stage: "Clarity", cat: "Career Explainer", en: "BPT (Physiotherapy) Course Details in Assam", as: "Physiotherapy (BPT) ৰ সম্পূৰ্ণ তথ্য", hook: "নিজৰ নামৰ আগত ডা০ (Dr.) লিখিব বিচাৰে? Physiotherapy পঢ়ক।" },
+            { stage: "Clarity", cat: "Career Explainer", en: "Difference Between Degree and Diploma in Medical", as: "Degree আৰু Diploma ৰ মাজত পাৰ্থক্য", hook: "Medical ত Degree কৰা ভাল নে Diploma? কোনটোত চাকৰি সোনকালে পায়?" },
+
+            { stage: "Discovery", cat: "Salary", en: "Nurse Salary in India vs Abroad", as: "ভাৰত আৰু বিদেশত নাৰ্চৰ দৰমহা", hook: "বিদেশত গৈ নাৰ্ছিং কৰিলে মাহে কিমান লাখ টকা দৰমহা পোৱা যায়?" },
+            { stage: "Discovery", cat: "Salary", en: "Pharmacist Salary in Govt Hospitals", as: "চৰকাৰী Pharmacist ৰ দৰমহা", hook: "চৰকাৰী হাস্পতালত pharmacist ৰ চাকৰি পালে starting salary কিমান হয়?" },
+            { stage: "Discovery", cat: "Salary", en: "Agriculture Officer Salary", as: "Agriculture Officer ৰ দৰমহা", hook: "এজন Agriculture Officer এ মাহে কিমান টকা দৰমহা পায়?" },
+            { stage: "Discovery", cat: "Salary", en: "Highest Paying Medical Careers Without NEET", as: "NEET নোহোৱাকৈ আটাইতকৈ বেছি দৰমহা পোৱা চাকৰি", hook: "বিনা NEET য়ে মেডিকেল লাইনত আটাইতকৈ বেছি দৰমহা কোনটো চাকৰিত পোৱা যায়?" },
+            { stage: "Discovery", cat: "Salary", en: "BSc Nursing Govt Job Salary Proof", as: "BSc Nursing ৰ চৰকাৰী দৰমহাৰ প্ৰমাণ", hook: "চৰকাৰী হাস্পতালত এগৰাকী BSc Nurse এ কিমান দৰমহা পায়? প্ৰমাণ চাওক।" },
+
+            { stage: "Clarity", cat: "How To Become", en: "How To Become a Nurse After 12", as: "Class 12 ৰ পিছত Nurse কেনেকৈ হ'ব?", hook: "Nurse হোৱাৰ সপোন আছে নেকি? তেন্তে এই video টো আপোনাৰ বাবে।" },
+            { stage: "Clarity", cat: "How To Become", en: "How To Become a Pharmacist", as: "Pharmacist কেনেকৈ হ'ব পাৰি?", hook: "নিজৰ এখন ফাৰ্মাচী খুলিব বিচাৰে? জানক প্ৰথম খোজটো কি হ'ব।" },
+            { stage: "Clarity", cat: "How To Become", en: "How To Become a Lab Technician (BMLT)", as: "Lab Technician কেনেকৈ হ'ব?", hook: "Medical Lab Technician হৈ লেবৰেটৰীত চাকৰি কেনেকৈ পাব?" },
+            { stage: "Clarity", cat: "How To Become", en: "How to open your own Medical Clinic (BPT)", as: "নিজৰ Clinic কেনেকৈ খুলিব?", hook: "Physiotherapy পঢ়ি নিজৰ ক্লিনিক খুলি মাহে লাখ টকা কেনেকৈ ঘটিব?" },
+
+            { stage: "Conversion", cat: "Exam Awareness", en: "SSUHS Entrance Exam Complete Guide 2026", as: "SSUHS Entrance 2026 ৰ সম্পূৰ্ণ তথ্য", hook: "অসমত Paramedical পঢ়িবলৈ SSUHS পৰীক্ষাৰ বিষয়ে সকলোখিনি জানক।" },
+            { stage: "Conversion", cat: "Exam Awareness", en: "Nursing Entrance Exam Guide (Assam)", as: "Nursing Entrance পৰীক্ষাৰ নিয়ম", hook: "চৰকাৰী নাৰ্ছিং কলেজত পঢ়িবলৈ কোনটো Entrance Exam দিব লাগে?" },
+            { stage: "Conversion", cat: "Exam Awareness", en: "Agriculture Entrance (AAU) Exam Guide", as: "AAU Entrance Exam ৰ তথ্য", hook: "Assam Agricultural University ত নামভৰ্তিৰ পৰীক্ষাৰ বিষয়ে জানেনে?" },
+            { stage: "Conversion", cat: "Exam Awareness", en: "How To Crack SSUHS Entrance Exam", as: "SSUHS পৰীক্ষা কেনেকৈ পাছ কৰিব?", hook: "SSUHS পৰীক্ষাত পাছ কৰাৰ আটাইতকৈ সহজ উপায়।" },
+            { stage: "Conversion", cat: "Exam Awareness", en: "Eligibility Criteria for SSUHS Paramedical", as: "SSUHS পৰীক্ষাৰ বাবে যোগ্যতা কিমান লাগে?", hook: "আপুনি SSUHS পৰীক্ষা দিব পাৰিব নে নাই? যোগ্যতাৰ নিয়মবোৰ চাওক।" },
+            { stage: "Conversion", cat: "Exam Awareness", en: "Negative Marking in Nursing Entrance?", as: "Nursing Entrance ত Negative Marking থাকেনে?", hook: "পৰীক্ষাত ভুল উত্তৰ দিলে নম্বৰ কাটিব নেকি? জানক সবিশেষ।" },
+
+            { stage: "Conversion", cat: "Prep & Syllabus", en: "SSUHS Entrance Exam Syllabus Explained", as: "SSUHS ৰ Syllabus ৰ সহজ বিশ্লেষণ", hook: "SSUHS entrance ৰ syllabus ক লৈ ভয় খাইছে নেকি? এইকেইটা chapter পঢ়িলেই হ'ব।" },
+            { stage: "Conversion", cat: "Prep & Syllabus", en: "Best Books for SSUHS Entrance", as: "SSUHS ৰ বাবে প্ৰয়োজনীয় কিতাপ", hook: "বজাৰৰ যিকোনো কিতাপ নপঢ়িব, SSUHS ৰ বাবে এইকেইখন কিতাপেই যথেষ্ট।" },
+            { stage: "Conversion", cat: "Prep & Syllabus", en: "Best Study Strategy for Medical Exams", as: "Medical Entrance ৰ বাবে পঢ়াৰ ৰুটিন", hook: "পৰীক্ষালৈ মাত্ৰ ২ মাহ আছে, এতিয়া পঢ়াৰ ৰুটিন কেনেকুৱা হ'ব লাগে?" },
+            { stage: "Conversion", cat: "Prep & Syllabus", en: "Most Important Physics Chapters for SSUHS", as: "SSUHS ৰ বাবে Physics ৰ প্ৰয়োজনীয় Chapters", hook: "Physics ত ভয় লাগে? মাত্ৰ এই ৫টা Chapter পঢ়ি clear কৰক।" },
+            { stage: "Conversion", cat: "Prep & Syllabus", en: "How to Guess MCQs in Nursing Exam", as: "Nursing Exam ত MCQ কেনেকৈ Guess কৰিব?", hook: "উত্তৰ নাজানিলেও MCQ ত correct answer কেনেকৈ বাছি উলিয়াব?" },
+
+            { stage: "Clarity", cat: "College & Admission", en: "Best Govt Nursing Colleges in Assam", as: "অসমৰ শ্ৰেষ্ঠ চৰকাৰী Nursing College", hook: "অসমৰ কোনকেইখন চৰকাৰী কলেজত নাৰ্ছিং পঢ়িলে আটাইতকৈ ভাল?" },
+            { stage: "Clarity", cat: "College & Admission", en: "Best Paramedical Colleges in Assam", as: "অসমৰ শ্ৰেষ্ঠ Paramedical College", hook: "Paramedical পঢ়াৰ বাবে অসমৰ টপ কলেজ কোনবোৰ?" },
+            { stage: "Clarity", cat: "College & Admission", en: "Admission Process for Medical Courses", as: "Medical Courses ৰ নামভৰ্তি প্ৰক্ৰিয়া", hook: "পৰীক্ষাৰ পিছত নামভৰ্তিৰ প্ৰক্ৰিয়াটো কেনেকৈ হয় জানেনে?" },
+            { stage: "Clarity", cat: "College & Admission", en: "Private vs Govt Pharmacy Colleges in Assam", as: "Private আৰু Govt Pharmacy College ৰ পাৰ্থক্য", hook: "Private college ত Pharmacy পঢ়িলে চাকৰি পোৱাত কিবা অসুবিধা হয় নেকি?" },
+            { stage: "Clarity", cat: "College & Admission", en: "GMCH vs AMCH for Nursing", as: "GMCH নে AMCH, নাৰ্ছিং ৰ বাবে কোনখন ভাল?", hook: "নাৰ্ছিং পঢ়িবলৈ গুৱাহাটী মেডিকেল কলেজ ভাল নে ডিব্ৰুগড় মেডিকেল কলেজ?" },
+
+            { stage: "Discovery", cat: "Lifestyle", en: "A Day in the Life of a Nurse", as: "এগৰাকী Nurse ৰ জীৱন", hook: "চৰকাৰী হাস্পতালত এগৰাকী নাৰ্চৰ গোটেই দিনটো কেনেকৈ পাৰ হয়?" },
+            { stage: "Discovery", cat: "Lifestyle", en: "A Day in the Life of a Medical Student", as: "Medical Student ৰ জীৱন", hook: "মেডিকেল কলেজৰ হোষ্টেলৰ জীৱন কেনেকুৱা হয়? চাওক এই ভিডিঅ'ত।" },
+            { stage: "Discovery", cat: "Lifestyle", en: "Reality of Working in Hospitals", as: "হাস্পতালত কাম কৰাৰ সঁচা কাহিনী", hook: "ডাক্তৰ আৰু নাৰ্চসকলে হাস্পতালত কি কি সমস্যাৰ সন্মুখীন হয়?" },
+            { stage: "Discovery", cat: "Lifestyle", en: "My First Day at Nursing College", as: "Nursing College ত মোৰ প্ৰথম দিন", hook: "মেডিকেল কলেজত প্ৰথম দিনটো কেনেকুৱা আছিল? মোৰ অভিজ্ঞতা শুনক।" },
+
+            { stage: "Clarity", cat: "Parent Focus", en: "Best Career Options for Your Child After 12", as: "অভিভাৱকৰ বাবে: সন্তানৰ শ্ৰেষ্ঠ কেৰিয়াৰ", hook: "আপোনাৰ সন্তানে Class 12 দিলে নেকি? তেওঁৰ ভৱিষ্যতৰ বাবে সঠিক সিদ্ধান্ত লওক।" },
+            { stage: "Clarity", cat: "Parent Focus", en: "Safe Government Careers in Medical Field", as: "Medical ত সুৰক্ষিত চৰকাৰী চাকৰি", hook: "সন্তানক এনেকুৱা বিষয় পঢ়াওক য'ত চৰকাৰী চাকৰি নিশ্চিত থাকে।" },
+            { stage: "Clarity", cat: "Parent Focus", en: "Medical Careers Without NEET for Your Child", as: "NEET নোহোৱাকৈ সন্তানৰ Medical কেৰিয়াৰ", hook: "সন্তানে NEET ত কম নম্বৰ পাইছে বুলি চিন্তা নকৰিব, এই অপচনবোৰ চাওক।" },
+            { stage: "Clarity", cat: "Parent Focus", en: "Why Nursing is Best for Girls in Assam", as: "অসমৰ ছোৱালীৰ বাবে Nursing কিয় শ্ৰেষ্ঠ?", hook: "আপোনাৰ ছোৱালীৰ ভৱিষ্যত সুৰক্ষিত কৰিব বিচাৰে? Nursing ৰ বিষয়ে জানক।" }
+        ];
+        const vaultCategories = [...new Set(vaultData.map(item => item.cat))];
+
+        // --- 3. MASSIVE 45-ITEM 15-DAY CALENDAR ---
+        const calendarData = [];
+        const types = ["Short (YT/FB)", "Long Form (YT)", "Reel (FB/Insta)"];
+        let dayCounter = 1;
+        
+        // Distribute vault items across 45 slots logically
+        for(let i=0; i<45; i++) {
+            let stage, cat, type, title, views;
+            let index = i % vaultData.length;
+            let vData = vaultData[index];
+
+            if(i < 15) { // Days 1-5: Awareness Heavy
+                stage = "Discovery"; cat = "Awareness"; type = types[i%3]; views = "High Volume"; title = vData.en;
+            } else if (i < 30) { // Days 6-10: Clarity Heavy
+                stage = "Clarity"; cat = "Education"; type = types[i%3]; views = "Medium Intent"; title = vData.en;
+            } else { // Days 11-15: Conversion Heavy
+                stage = "Conversion"; cat = "Action"; type = types[i%3]; views = "Sales Target"; title = vData.en;
+            }
+            
+            // Add Master Pitch explicitly on last day
+            if(i === 44) { title = "Whitecoat Master Batch Grand Launch!"; stage = "Conversion"; views = "Direct Sales"; }
+
+            calendarData.push({ day: Math.floor(i/3) + 1, stage, cat, type, title, views });
+        }
+
+        // --- 4. AIR-GAPPED LOCAL STRATEGY ENGINE (60+ Responses) ---
+        const localKnowledgeDB = {
+            "ssuhs": "<b>SSUHS Details:</b> SSUHS conducts the CEE for Paramedical courses (BMLT, BPT, Radiography, etc.). <br><b>Strategy:</b> Make an 'Exam Awareness' video mapping syllabus hacks. The angle 'Alternative to NEET' works best.",
+            "nursing": "<b>Nursing Focus:</b> Very high search volume in Assam. <br><b>Strategy:</b> Compare GNM (Diploma) vs BSc (Degree). Emphasize that BSc opens doors to higher Govt salaries.",
+            "salary": "<b>Salary Hooks:</b> Always a top performer. GNM starts ~₹30k, BSc Nursing ~₹40k, Pharmacist ~₹35k. <br><b>Advice:</b> Use words like 'Govt Salary Proof' in the thumbnail.",
+            "neet": "<b>The Golden Angle:</b> 'Medical Without NEET' is your highest converting phrase. Use it constantly for SSUHS and Pharmacy to attract discouraged students.",
+            "agriculture": "<b>Agriculture (AAU):</b> Pitch the 'Govt Agriculture Officer' lifestyle. Extremely safe career path with less toxic competition than NEET.",
+            "parent": "<b>Parent Targeting:</b> FB Reels are best here. Focus on 'Job Security', 'Safe Government Careers', and 'Respect in Society'. Parents drive the financial decisions.",
+            "syllabus": "<b>Prep Content:</b> Belongs in the 'Conversion' stage. Give away 1 secret hack (e.g., 'Only read these 5 Physics chapters'), then pitch the Whitecoat Master Batch in the description.",
+            "gmch": "<b>Colleges:</b> GMCH and AMCH are the dream. Use 'A Day in the Life' lifestyle vlog content to build massive desire.",
+            "cutoff": "<b>Cutoff Strategy:</b> Keep it realistic. Safe score for SSUHS BSc Nursing (UR) is usually 65-75+. Create videos relieving anxiety about 'high cutoffs'.",
+            "default": "I am locally analyzing your request against the Assam Medical Funnel parameters. <br><br><b>Try asking about:</b><br>• SSUHS Syllabus strategy<br>• Nursing salary hooks<br>• Courses without NEET<br>• Parent targeting"
+        };
+
+        async function fetchAIResponse(prompt, mode="chat") {
+            // Check if user has an API key configured
+            if(currentApiKey) {
+                const payload = {
+                    contents: [{ role: "user", parts: [{ text: prompt }] }],
+                    systemInstruction: { parts: [{ text: `You are an elite AI Strategy Director for Whitecoat Achievers in Assam. Focus on Non-NEET medical exams (SSUHS, Nursing, AAU). Give highly professional, formatting-rich output. Use Assamese phrases naturally.` }] }
+                };
+                try {
+                    const response = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${modelName}:generateContent?key=${currentApiKey}`, {
+                        method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload)
+                    });
+                    if(response.ok) {
+                        const data = await response.json();
+                        return data.candidates?.[0]?.content?.parts?.[0]?.text || "Empty response from Gemini.";
+                    }
+                } catch(e) {
+                    console.warn("API Call Failed. Falling back to local engine.");
+                }
+            }
+            
+            // --- BULLETPROOF LOCAL FALLBACK ENGINE ---
+            return generateLocalResponse(prompt, mode);
+        }
+
+        function generateLocalResponse(input, mode) {
+            const query = input.toLowerCase();
+            
+            if(mode === "script") {
+                // Complex local script generator
+                const match = vaultData.find(v => query.includes(v.en.toLowerCase().split(' ')[0]));
+                const hook = match ? match.hook : "Class 12 ৰ পিছত কি পঢ়িব ভাবি পোৱা নাই নেকি? NEET নোহোৱাকৈয়ো মেডিকেলত যাব পাৰি!";
+                
+                return `[SYSTEM ALERT: API Key not found. Using Air-Gapped Script Engine]\n\n` +
+                       `--- VIDEO SCRIPT BLUEPRINT ---\n\n` +
+                       `[0:00-0:05] ASSAMESE HOOK (High Energy)\n"${hook}"\n\n` +
+                       `[0:05-0:15] VISUAL/B-ROLL INSTRUCTION\n[Show confused student graphics transitioning to a successful nurse/paramedic in a Govt Hospital setting. Use fast cuts.]\n\n` +
+                       `[0:15-1:30] CORE BODY (Pain & Solution)\nDiscuss the reality: Most students fail NEET. Introduce SSUHS, Nursing, or Pharmacy as the ultimate golden opportunity.\nFocus on job security and Government salary potentials (e.g. Starting ₹40,000/month).\n\n` +
+                       `[1:30-2:00] THE PITCH (Conversion Mechanism)\n"If you are serious about cracking these entrances this year and securing your Govt seat, you need exact guidance. Join the Whitecoat Achievers Master Batch from the link below. Seats are filling fast."\n\n` +
+                       `[2:00-2:15] CTA\n"Subscribe for more Assam medical updates and drop your queries in the comments!"`;
+            }
+
+            // Chat mode local engine
+            let bestMatch = localKnowledgeDB["default"];
+            for (let key in localKnowledgeDB) {
+                if (query.includes(key) && key !== "default") {
+                    bestMatch = `<div class="bg-brand-500/10 border border-brand-500/30 px-3 py-1.5 rounded-lg mb-3 text-[10px] font-bold text-brand-400 uppercase tracking-widest"><i class="fa-solid fa-database mr-1"></i> Offline DB Match: ${key.toUpperCase()}</div>` + localKnowledgeDB[key];
+                    break;
+                }
+            }
+            if(bestMatch === localKnowledgeDB["default"]) {
+                bestMatch = `<div class="bg-slate-800 border border-slate-700 px-3 py-1.5 rounded-lg mb-3 text-[10px] font-bold text-slate-400 uppercase tracking-widest"><i class="fa-solid fa-server mr-1"></i> Offline Copilot Engine</div>` + bestMatch;
+            }
+            return bestMatch;
+        }
+
+        // --- 5. UI RENDERING & DOM LOGIC ---
+        function getStageBadge(stage) {
+            if(stage === 'Discovery') return `<span class="badge-aw px-2.5 py-1 rounded-md text-[10px] font-black uppercase tracking-wider"><i class="fa-solid fa-eye mr-1"></i> Discovery</span>`;
+            if(stage === 'Clarity') return `<span class="badge-cl px-2.5 py-1 rounded-md text-[10px] font-black uppercase tracking-wider"><i class="fa-solid fa-route mr-1"></i> Clarity</span>`;
+            if(stage === 'Conversion') return `<span class="badge-cv px-2.5 py-1 rounded-md text-[10px] font-black uppercase tracking-wider"><i class="fa-solid fa-bolt mr-1"></i> Conversion</span>`;
+            return '';
+        }
+
+        function renderCalendar() {
+            const container = document.getElementById('calendar-container');
+            let html = '';
+            
+            // Group by days
+            for(let d=1; d<=15; d++) {
+                const dayItems = calendarData.filter(item => item.day === d);
+                
+                html += `<div class="bg-surface/40 rounded-2xl border border-slate-800 p-6 mb-6">
+                    <h3 class="text-xl font-black text-white mb-4 border-b border-slate-800 pb-3 flex items-center gap-3">
+                        <span class="bg-brand-500/20 text-brand-400 px-3 py-1 rounded-lg text-sm">Day ${d}</span>
+                        ${d <= 5 ? '<span class="text-xs text-slate-400">Awareness Phase</span>' : d <= 10 ? '<span class="text-xs text-warning">Education Phase</span>' : '<span class="text-xs text-accent-400">Conversion Phase</span>'}
+                    </h3>
+                    <div class="space-y-3">`;
+                
+                dayItems.forEach((item) => {
+                    let icon = item.type.includes('Long') ? 'fa-youtube text-alert' : item.type.includes('Reel') ? 'fa-facebook text-indigo-400' : 'fa-bolt text-warning';
+                    html += `
+                    <div class="data-row bg-deep/50 p-4 rounded-xl flex flex-col md:flex-row md:items-center justify-between gap-4">
+                        <div class="flex-1">
+                            <div class="flex flex-wrap gap-2 mb-2">
+                                ${getStageBadge(item.stage)}
+                                <span class="bg-slate-800 text-slate-300 text-[10px] font-bold px-2 py-1 rounded-md uppercase tracking-wider border border-slate-700"><i class="fa-brands ${icon} mr-1"></i> ${item.type}</span>
+                            </div>
+                            <p class="font-bold text-slate-200 text-sm md:text-base">${item.title}</p>
+                        </div>
+                        <div class="shrink-0 text-left md:text-right">
+                            <span class="text-[10px] text-brand-400 font-black uppercase tracking-widest bg-brand-500/10 px-3 py-1.5 rounded-lg border border-brand-500/20">${item.views}</span>
+                        </div>
+                    </div>`;
+                });
+                html += `</div></div>`;
+            }
+            container.innerHTML = html;
+        }
+
+        function renderVault(data = vaultData) {
+            const container = document.getElementById('vault-grid');
+            if (data.length === 0) {
+                container.innerHTML = `<div class="col-span-full py-20 text-center text-slate-500 font-medium text-lg"><i class="fa-solid fa-ghost mb-4 text-3xl opacity-50"></i><br>No topics match this query.</div>`;
+                return;
+            }
+            container.innerHTML = data.map((item, index) => `
+                <div class="glass-card rounded-[1.5rem] overflow-hidden flex flex-col relative stagger-${(index % 4) + 1} animate-fade-in-up group">
+                    <div class="p-6 md:p-8 border-b border-slate-800/60 bg-deep/40 flex-1 relative z-10">
+                        <div class="flex justify-between items-start mb-5">
+                            <div class="flex flex-wrap gap-2">
+                                ${getStageBadge(item.stage)}
+                                <span class="bg-slate-800 text-slate-300 text-[10px] font-bold px-2.5 py-1 rounded-md uppercase tracking-wider border border-slate-700">${item.cat}</span>
+                            </div>
+                            <button class="w-8 h-8 rounded-xl bg-slate-800 hover:bg-brand-600 text-slate-400 hover:text-white transition-colors border border-slate-700 flex items-center justify-center shrink-0 shadow-inner group-hover:shadow-[0_0_10px_rgba(14,165,233,0.5)]" title="Send to Script Studio" onclick="jumpToScriptGen('${item.en.replace(/'/g, "\\'")}', '${item.stage}')">
+                                <i class="fa-solid fa-wand-magic-sparkles text-xs"></i>
+                            </button>
+                        </div>
+                        <h3 class="font-bold text-white text-base lg:text-lg mb-3 leading-snug">${item.en}</h3>
+                        <h4 class="font-medium text-slate-400 text-sm leading-snug font-assamese">${item.as}</h4>
+                    </div>
+                    <div class="p-5 md:p-6 bg-[#030712]/80 relative z-10">
+                        <p class="text-[10px] text-brand-400 font-black uppercase tracking-widest mb-2 flex items-center gap-1.5"><i class="fa-solid fa-microphone"></i> Viral Hook</p>
+                        <p class="text-sm font-semibold text-slate-300 leading-relaxed border-l-2 border-brand-500/50 pl-4 italic font-assamese">"${item.hook}"</p>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        let currentVaultFilter = 'All';
+        function renderVaultFilters() {
+            const container = document.getElementById('vault-filters');
+            let html = `<button onclick="filterVaultByCategory('All')" class="text-[10px] uppercase tracking-widest px-4 py-2.5 rounded-xl bg-slate-800 text-white font-black transition-all filter-btn active-filter border border-slate-600" data-cat="All">All 50+ Topics</button>`;
+            vaultCategories.forEach(cat => {
+                html += `<button onclick="filterVaultByCategory('${cat}')" class="text-[10px] uppercase tracking-widest px-4 py-2.5 rounded-xl bg-deep/50 text-slate-400 font-bold hover:bg-slate-800 hover:text-white transition-all filter-btn border border-slate-800" data-cat="${cat}">${cat}</button>`;
+            });
+            container.innerHTML = html;
+        }
+
+        function filterVaultByCategory(cat) {
+            currentVaultFilter = cat;
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                if(btn.dataset.cat === cat) {
+                    btn.className = "text-[10px] uppercase tracking-widest px-4 py-2.5 rounded-xl bg-slate-800 text-white font-black transition-all filter-btn active-filter border border-slate-600";
+                } else {
+                    btn.className = "text-[10px] uppercase tracking-widest px-4 py-2.5 rounded-xl bg-deep/50 text-slate-400 font-bold hover:bg-slate-800 hover:text-white transition-all filter-btn border border-slate-800";
+                }
+            });
+            filterVault();
+        }
+
+        function filterVault() {
+            const query = document.getElementById('searchInput').value.toLowerCase();
+            const filtered = vaultData.filter(item => {
+                const matchesQuery = item.en.toLowerCase().includes(query) || item.as.toLowerCase().includes(query) || item.hook.toLowerCase().includes(query);
+                const matchesCat = currentVaultFilter === 'All' || item.cat === currentVaultFilter;
+                return matchesQuery && matchesCat;
+            });
+            renderVault(filtered);
+        }
+
+        // --- 6. SCRIPT GENERATOR LOGIC ---
+        function jumpToScriptGen(topicName, stage) {
+            switchTab('script-gen');
+            document.getElementById('script-topic').value = topicName;
+            
+            const toneSelect = document.getElementById('script-tone');
+            for(let i=0; i<toneSelect.options.length; i++) {
+                if(toneSelect.options[i].value.includes(stage)) {
+                    toneSelect.selectedIndex = i; break;
+                }
+            }
+            
+            showToast("Parameters loaded. Ready to synthesize.", "success");
+            const input = document.getElementById('script-topic');
+            input.classList.add('ring-2', 'ring-brand-500');
+            setTimeout(() => input.classList.remove('ring-2', 'ring-brand-500'), 1500);
+        }
+
+        async function generateScript() {
+            const topic = document.getElementById('script-topic').value;
+            const format = document.getElementById('script-format').value;
+            const tone = document.getElementById('script-tone').value;
+            const outputArea = document.getElementById('script-output');
+            const loader = document.getElementById('script-loader');
+            const loaderText = document.getElementById('loader-text');
+
+            if (!topic) { showToast("Error: Target Concept Missing", "error"); return; }
+
+            loader.classList.remove('hidden');
+            loader.classList.add('flex');
+            outputArea.value = "";
+            
+            // Simulating complex compilation
+            loaderText.innerText = currentApiKey ? "Connecting to Gemini Core..." : "Compiling local matrices...";
+            
+            const prompt = `Write a highly structured YouTube script. Topic: ${topic}. Format: ${format}. Funnel Stage: ${tone}. Include a viral Assamese hook, B-Roll visual instructions in brackets, and a clear call to action to join the Whitecoat Achievers master batch.`;
+
+            const resText = await fetchAIResponse(prompt, "script");
+            
+            // Clean up html tags if any from the fallback
+            const cleanText = resText.replace(/<[^>]*>?/gm, '');
+
+            setTimeout(() => {
+                outputArea.value = cleanText;
+                document.getElementById('teleprompter-content').innerText = cleanText; // Update teleprompter
+                loader.classList.add('hidden');
+                loader.classList.remove('flex');
+                showToast("Synthesis Complete.", "success");
+            }, 800); // Artificial delay for UX
+        }
+
+        function toggleTeleprompter() {
+            const output = document.getElementById('script-output').value;
+            const view = document.getElementById('teleprompter-view');
+            if(!output) { showToast("Generate a script first.", "error"); return; }
+            
+            if(view.classList.contains('hidden')) {
+                view.classList.remove('hidden');
+                view.classList.add('flex');
+            } else {
+                view.classList.add('hidden');
+                view.classList.remove('flex');
+            }
+        }
+
+        // --- 7. SVG ANALYTICS LOGIC ---
+        function renderCharts() {
+            // Trajectory Chart
+            const subChart = document.getElementById('sub-chart-container');
+            if(!subChart) return;
+            const width = subChart.clientWidth - 48; 
+            const height = subChart.clientHeight - 48; 
+            let points = ""; let labels = "";
+            
+            for(let i = 0; i <= 15; i+=1.5) {
+                const x = (i / 15) * width;
+                const yVal = Math.pow(i/15, 2.8) * 3200000; 
+                const y = height - ((yVal / 3200000) * height);
+                points += `${x},${y} `;
+                if(i % 3 === 0) labels += `<text x="${x}" y="${height + 25}" fill="#64748b" font-size="10" font-weight="bold" text-anchor="middle">Day ${i}</text>`;
+            }
+
+            subChart.innerHTML = `
+                <svg width="100%" height="100%" viewBox="0 0 ${width} ${height + 30}" preserveAspectRatio="none" class="overflow-visible">
+                    <line x1="0" y1="0" x2="${width}" y2="0" stroke="#1e293b" stroke-width="1" stroke-dasharray="4" />
+                    <line x1="0" y1="${height/2}" x2="${width}" y2="${height/2}" stroke="#1e293b" stroke-width="1" stroke-dasharray="4" />
+                    <line x1="0" y1="${height}" x2="${width}" y2="${height}" stroke="#334155" stroke-width="2" />
+                    ${labels}
+                    <defs>
+                        <linearGradient id="subGrad" x1="0" x2="0" y1="0" y2="1">
+                            <stop offset="0%" stop-color="#0ea5e9" stop-opacity="0.4"/>
+                            <stop offset="100%" stop-color="#0ea5e9" stop-opacity="0"/>
+                        </linearGradient>
+                    </defs>
+                    <polygon points="0,${height} ${points} ${width},${height}" fill="url(#subGrad)" />
+                    <polyline points="${points}" fill="none" stroke="#38bdf8" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" style="stroke-dasharray: 2000; stroke-dashoffset: 2000; animation: drawPath 2.5s ease-out forwards;" />
+                    <circle cx="${width}" cy="0" r="6" fill="#030712" stroke="#38bdf8" stroke-width="3" class="animate-pulse" />
+                </svg>
+            `;
+
+            // Funnel Chart
+            const funnelChart = document.getElementById('funnel-chart-container');
+            const funnelData = [
+                { label: "Awareness", value: "3.2M", color: "bg-slate-700" },
+                { label: "Interest", value: "800K", color: "bg-brand-600" },
+                { label: "Desire", value: "150K", color: "bg-purple" },
+                { label: "Action (Sales)", value: "1,500", color: "bg-accent-500" }
+            ];
+            funnelChart.innerHTML = funnelData.map((item, idx) => {
+                const heightPercent = Math.max((4 - idx) * 22, 15);
+                const widthPercent = Math.max(100 - (idx * 20), 30);
+                return `
+                <div class="flex flex-col items-center justify-end h-full w-1/4 group relative">
+                    <div class="absolute -top-12 opacity-0 group-hover:opacity-100 transition-all duration-300 transform group-hover:-translate-y-2 bg-slate-800 border border-slate-700 px-3 py-1.5 rounded-lg text-sm font-black text-white shadow-xl z-20 whitespace-nowrap">
+                        ${item.value}
+                    </div>
+                    <div class="${item.color} rounded-t-xl w-[${widthPercent}%] min-w-[40px] transition-all duration-700 shadow-[0_0_20px_rgba(0,0,0,0.3)] border-t border-white/20" style="height: ${heightPercent}%; transform-origin: bottom; animation: growUp 1.2s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;"></div>
+                    <div class="text-[10px] text-slate-400 mt-4 font-black uppercase tracking-widest text-center">${item.label}</div>
+                </div>
+            `}).join('');
+        }
+
+        // --- 8. CHATBOT INTERACTIVITY ---
+        let chatHistory = JSON.parse(localStorage.getItem('whitecoat_chat_history')) || [];
+
+        function loadChatHistory() {
+            const messagesContainer = document.getElementById('chat-messages');
+            // Clear default if history exists
+            if(chatHistory.length > 0) {
+                // Keep the first welcome message manually, then load history
+                const firstChild = messagesContainer.firstElementChild;
+                messagesContainer.innerHTML = '';
+                if(firstChild) messagesContainer.appendChild(firstChild);
+                
+                chatHistory.forEach(msg => {
+                    addMessageToDOM(msg.text, msg.isUser, false); // false = no animation for history
+                });
+            }
+        }
+
+        function saveChatHistory() {
+            localStorage.setItem('whitecoat_chat_history', JSON.stringify(chatHistory));
+        }
+
+        function clearChat() {
+            chatHistory = [];
+            saveChatHistory();
+            const messagesContainer = document.getElementById('chat-messages');
+            const firstChild = messagesContainer.firstElementChild;
+            messagesContainer.innerHTML = '';
+            if(firstChild) messagesContainer.appendChild(firstChild);
+            showToast("Memory Wiped", "success");
+        }
+
+        function toggleChat() {
+            const chatWindow = document.getElementById('chat-window');
+            const chatFab = document.getElementById('chat-fab');
+            if (chatWindow.classList.contains('hidden')) {
+                chatWindow.classList.remove('hidden');
+                setTimeout(() => chatWindow.setAttribute('data-state', 'open'), 10);
+                chatFab.classList.add('scale-0', 'opacity-0');
+                document.getElementById('chat-input').focus();
+            } else {
+                chatWindow.removeAttribute('data-state');
+                setTimeout(() => chatWindow.classList.add('hidden'), 400);
+                chatFab.classList.remove('scale-0', 'opacity-0');
+            }
+        }
+
+        function addMessageToDOM(text, isUser = false, animate = true) {
+            const msgDiv = document.createElement('div');
+            msgDiv.className = `flex gap-4 ${animate ? 'animate-fade-in-up' : ''} ${isUser ? 'flex-row-reverse' : ''}`;
+            
+            const avatar = isUser ? 
+                `<div class="w-10 h-10 rounded-2xl bg-slate-800 flex-shrink-0 flex items-center justify-center border border-slate-700 shadow-inner"><i class="fa-solid fa-user text-slate-400 text-sm"></i></div>` : 
+                `<div class="w-10 h-10 rounded-2xl bg-brand-500/10 flex-shrink-0 flex items-center justify-center border border-brand-500/30 shadow-inner"><i class="fa-solid fa-robot text-brand-400 text-sm"></i></div>`;
+            
+            const bubbleStyle = isUser ? 
+                `bg-gradient-to-br from-brand-600 to-brand-500 border border-brand-400/50 rounded-2xl rounded-tr-sm p-4 text-sm text-white shadow-lg max-w-[85%] leading-relaxed font-medium` : 
+                `bg-slate-800 border border-slate-700 rounded-2xl rounded-tl-sm p-4 text-sm text-slate-200 shadow-lg max-w-[85%] leading-relaxed`;
+
+            let formattedText = text.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>');
+
+            msgDiv.innerHTML = `${avatar}<div class="${bubbleStyle}">${formattedText}</div>`;
+            const container = document.getElementById('chat-messages');
+            container.appendChild(msgDiv);
+            container.scrollTop = container.scrollHeight;
+        }
+
+        async function handleChatSubmit(e) {
+            e.preventDefault();
+            const inputEl = document.getElementById('chat-input');
+            const text = inputEl.value.trim();
+            if (!text) return;
+
+            addMessageToDOM(text, true);
+            chatHistory.push({ text: text, isUser: true });
+            saveChatHistory();
+
+            inputEl.value = '';
+            inputEl.disabled = true;
+            document.getElementById('chat-submit-btn').innerHTML = '<i class="fa-solid fa-circle-notch fa-spin text-sm"></i>';
+            document.getElementById('typing-indicator').classList.remove('hidden');
+            document.getElementById('chat-messages').scrollTop = document.getElementById('chat-messages').scrollHeight;
+
+            const response = await fetchAIResponse(text, "chat");
+            
+            document.getElementById('typing-indicator').classList.add('hidden');
+            addMessageToDOM(response, false);
+            chatHistory.push({ text: response, isUser: false });
+            saveChatHistory();
+            
+            inputEl.disabled = false;
+            document.getElementById('chat-submit-btn').innerHTML = '<i class="fa-solid fa-paper-plane text-sm"></i>';
+            inputEl.focus();
+        }
+
+        // --- 9. UTILITIES ---
+        function switchTab(tabId) {
+            ['dashboard', 'calendar', 'vault', 'analytics', 'script-gen'].forEach(id => {
+                document.getElementById(`view-${id}`).classList.add('hidden');
+                document.getElementById(`view-${id}`).classList.remove('block');
+                const btn = document.getElementById(`tab-${id}`);
+                if(btn) { btn.classList.remove('nav-active'); btn.classList.add('border-transparent'); }
+            });
+
+            const view = document.getElementById(`view-${tabId}`);
+            view.classList.remove('hidden'); view.classList.add('block');
+            
+            const activeBtn = document.getElementById(`tab-${tabId}`);
+            if(activeBtn) { activeBtn.classList.add('nav-active'); activeBtn.classList.remove('border-transparent'); }
+            
+            if(tabId === 'analytics') setTimeout(renderCharts, 100);
+            if(window.innerWidth < 1024) document.querySelector('aside').classList.add('hidden');
+        }
+
+        function showToast(message, type="info") {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            
+            let colors = type === 'success' ? 'bg-accent-500/20 border-accent-500/50 text-accent-400' : 
+                         type === 'error' ? 'bg-alert/20 border-alert/50 text-alert' : 
+                         type === 'warning' ? 'bg-warning/20 border-warning/50 text-warning' :
+                         'bg-brand-500/20 border-brand-500/50 text-brand-400';
+            let icon = type === 'success' ? 'circle-check' : type === 'error' ? 'circle-exclamation' : 'circle-info';
+            
+            toast.className = `flex items-center gap-3 px-5 py-4 rounded-xl border backdrop-blur-xl shadow-2xl shadow-black/50 ${colors} animate-fade-in-up transition-all duration-300`;
+            toast.innerHTML = `<i class="fa-solid fa-${icon} text-xl"></i> <span class="text-sm font-bold tracking-wide">${message}</span>`;
+            
+            container.appendChild(toast);
+            setTimeout(() => { toast.classList.add('opacity-0', '-translate-y-5'); setTimeout(() => toast.remove(), 300); }, 3500);
+        }
+
+        function copyScript() {
+            const output = document.getElementById('script-output');
+            if(!output.value) { showToast("Nothing to copy!", "error"); return; }
+            output.select(); document.execCommand('copy');
+            showToast("Copied to Clipboard", "success");
+        }
+
+        function exportToCSV(type) {
+            let csvContent = "data:text/csv;charset=utf-8,Day,Stage,Category,Format,Title,Expected Result\n";
+            calendarData.forEach(row => {
+                csvContent += `${row.day},${row.stage},${row.cat},${row.type},"${row.title}",${row.views}\n`;
+            });
+            const link = document.createElement("a"); link.setAttribute("href", encodeURI(csvContent));
+            link.setAttribute("download", `Whitecoat_15Day_Matrix.csv`);
+            document.body.appendChild(link); link.click(); link.remove();
+            showToast("Matrix Downloaded", "success");
+        }
+
+        document.getElementById('mobile-menu-btn').addEventListener('click', () => {
+            const sidebar = document.querySelector('aside');
+            sidebar.classList.toggle('hidden');
+            if(!sidebar.classList.contains('hidden')) sidebar.classList.add('absolute', 'w-full', 'z-50', 'bg-[#030712]/95', 'backdrop-blur-xl');
+        });
+
+        // --- 10. PARTICLES ANIMATION (HTML5 Canvas) ---
+        function initParticles() {
+            const canvas = document.getElementById('particles-js');
+            const ctx = canvas.getContext('2d');
+            canvas.width = window.innerWidth; canvas.height = window.innerHeight;
+            
+            let particlesArray = [];
+            class Particle {
+                constructor() {
+                    this.x = Math.random() * canvas.width; this.y = Math.random() * canvas.height;
+                    this.size = Math.random() * 2;
+                    this.speedX = Math.random() * 0.5 - 0.25; this.speedY = Math.random() * 0.5 - 0.25;
+                }
+                update() {
+                    this.x += this.speedX; this.y += this.speedY;
+                    if (this.size > 0.2) this.size -= 0.005;
+                    if(this.x < 0 || this.x > canvas.width) this.speedX *= -1;
+                    if(this.y < 0 || this.y > canvas.height) this.speedY *= -1;
+                }
+                draw() {
+                    ctx.fillStyle = 'rgba(14, 165, 233, 0.5)';
+                    ctx.beginPath(); ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2); ctx.fill();
+                }
+            }
+            for (let i = 0; i < 100; i++) particlesArray.push(new Particle());
+            
+            function animateParticles() {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                for (let i = 0; i < particlesArray.length; i++) {
+                    particlesArray[i].update(); particlesArray[i].draw();
+                }
+                requestAnimationFrame(animateParticles);
+            }
+            animateParticles();
+            window.addEventListener('resize', () => { canvas.width = window.innerWidth; canvas.height = window.innerHeight; });
+        }
+
+        // Initialize App
+        window.onload = () => {
+            updateSystemStatus();
+            renderCalendar();
+            renderVaultFilters();
+            renderVault();
+            loadChatHistory();
+            initParticles();
+            window.addEventListener('resize', () => { if(!document.getElementById('view-analytics').classList.contains('hidden')) renderCharts(); });
+        };
+    </script>
+</body>
+</html>
